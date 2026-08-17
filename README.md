@@ -2,6 +2,10 @@
 
 A polished, responsive static student portal prototype.
 
+***LIVE DEMO*** 💥💥💥
+
+🤖👉  https://campus-iq-pro.onrender.com
+
 ## Included
 - Premium glassmorphism UI and smooth page transitions
 - Light/Dark mode
