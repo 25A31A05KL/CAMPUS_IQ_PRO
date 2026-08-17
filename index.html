@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusIQ Pro</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><div class="spinner"></div><b>CampusIQ</b></div>
+<div id="toast"></div>
+
+<!-- AUTH -->
+<div id="auth" class="auth-screen">
+  <div class="auth-card glass">
+    <div class="logo">🎓 <span>CampusIQ <small>PRO</small></span></div>
+    <p class="muted">Your smart student & campus assistant</p>
+    <div class="tabs"><button class="tab active" data-auth="signin">Sign In</button><button class="tab" data-auth="signup">Create Account</button></div>
+    <form id="signin" class="auth-form">
+      <input id="loginEmail" type="email" placeholder="Email address" required>
+      <input id="loginPass" type="password" placeholder="Password" required>
+      <button class="primary wide">Sign In</button>
+      <p class="hint">Demo: create an account first, then sign in.</p>
+    </form>
+    <form id="signup" class="auth-form hidden">
+      <input id="signupName" placeholder="Full name" required><input id="signupEmail" type="email" placeholder="Email address" required>
+      <input id="signupPass" type="password" placeholder="Password (4+ characters)" minlength="4" required>
+      <button class="primary wide">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+<aside class="sidebar glass">
+  <div class="brand"><div class="brandmark">🎓</div><div><b>CampusIQ</b><small>PRO • Student OS</small></div></div>
+  <div class="student-mini"><div class="avatar" id="sideAvatar">P</div><div><b id="sideName">Student</b><small id="sideBranch">CSE • F</small></div></div>
+  <nav id="nav">
+    <button class="nav active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+    <button class="nav" data-page="doubt">✦ <span>AI Doubt Solver</span></button>
+    <button class="nav" data-page="attendance">◔ <span>Attendance</span></button>
+    <button class="nav" data-page="timetable">▦ <span>Timetable</span></button>
+    <button class="nav" data-page="assignments">☑ <span>Assignments</span><em id="assignmentBadge">0</em></button>
+    <button class="nav" data-page="quiz">◇ <span>AI Quiz</span></button>
+    <button class="nav" data-page="performance">⌁ <span>Performance</span></button>
+    <button class="nav" data-page="notices">♧ <span>Notifications</span><em id="noticeBadge">0</em></button>
+    <button class="nav" data-page="profile">◉ <span>Profile</span></button>
+  </nav>
+  <div class="side-bottom"><button id="themeBtn" class="nav">☾ <span>Dark mode</span></button><button id="logout" class="nav danger">↪ <span>Sign out</span></button></div>
+</aside>
+
+<main>
+<header class="topbar">
+  <button id="menu" class="icon-btn">☰</button>
+  <div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search anything..."><kbd>Ctrl K</kbd></div>
+  <div class="top-actions"><button id="notificationBtn" class="icon-btn">🔔<i id="bellDot"></i></button><div class="live"><b id="liveTime">--:--</b><small id="liveDate">--</small></div></div>
+</header>
+
+<section id="dashboard" class="page active">
+  <div class="hero glass"><div><small class="pill">CAMPUSIQ • STUDENT OS</small><h1 id="greeting">Good Afternoon, Student 👋</h1><p>Stay on top of classes, assignments and your academic goals.</p><div class="hero-actions"><button class="primary" data-go="timetable">View Timetable →</button><button class="ghost" data-go="doubt">Ask AI ✦</button></div></div><div class="orb">✦</div></div>
+  <div class="metrics">
+    <div class="metric glass"><span>◔</span><small>Attendance</small><strong id="dashAtt">86%</strong><label id="attWarn">Good standing</label></div>
+    <div class="metric glass"><span>☑</span><small>Pending tasks</small><strong id="dashTasks">0</strong><label>Keep moving</label></div>
+    <div class="metric glass"><span>◇</span><small>Quiz average</small><strong id="dashQuiz">0%</strong><label>Score history</label></div>
+    <div class="metric glass"><span>♧</span><small>Unread notices</small><strong id="dashNotices">0</strong><label>Stay updated</label></div>
+  </div>
+  <div class="dashboard-grid">
+    <div class="card glass"><div class="card-title"><div><h2>Upcoming classes</h2><p>Next sessions in your timetable</p></div><button class="text-btn" data-go="timetable">Manage →</button></div><div id="upcoming"></div></div>
+    <div class="card glass"><div class="card-title"><div><h2>Today at a glance</h2><p>Your academic snapshot</p></div></div><div id="snapshot"></div></div>
+  </div>
+  <div class="card glass quick-card"><div class="card-title"><div><h2>Quick actions</h2><p>Everything is one click away.</p></div></div><div class="quick-grid">
+    <button data-go="doubt">✦<b>Ask AI</b><small>Clear a doubt</small></button><button data-go="assignments">☑<b>Assignments</b><small>Track tasks</small></button><button data-go="quiz">◇<b>Take Quiz</b><small>Test yourself</small></button><button data-go="attendance">◔<b>Attendance</b><small>Check subjects</small>
+  </div></div>
+</section>
+
+<section id="doubt" class="page"><div class="page-head"><div class="page-icon">✦</div><div><h1>AI Doubt Solver</h1><p>Ask questions in a simple chat-style workspace.</p></div></div>
+<div class="chat card glass"><div id="chatLog"><div class="bubble ai">Hi! I’m CampusIQ AI. Ask me a programming, maths, DBMS, or general study question. ✨</div></div><div class="chat-input"><textarea id="doubtInput" placeholder="Type your doubt..."></textarea><button id="sendDoubt" class="primary">Send ↑</button></div><div class="suggestions"><button>Explain OOP simply</button><button>What is a DBMS?</button><button>Help with arrays</button></div></div></section>
+
+<section id="attendance" class="page"><div class="page-head"><div class="page-icon">◔</div><div><h1>Attendance</h1><p>Subject-wise attendance and academic standing.</p></div></div><div class="stats-row" id="attendanceStats"></div><div class="card glass"><div class="card-title"><div><h2>Subject analytics</h2><p>Click a subject to update attended/total classes.</p></div></div><div id="attendanceList"></div></div></section>
+
+<section id="timetable" class="page"><div class="page-head"><div class="page-icon">▦</div><div><h1>Timetable</h1><p>Weekly schedule with add, edit, delete and drag-and-drop.</p></div></div>
+<div class="card glass"><div class="toolbar"><div class="day-tabs" id="dayTabs"></div><button class="primary" id="addClass">＋ Add class</button></div><div id="schedule" class="schedule"></div></div></section>
+
+<section id="assignments" class="page"><div class="page-head"><div class="page-icon">☑</div><div><h1>Assignments</h1><p>Create, edit, complete and delete your tasks.</p></div></div>
+<div class="card glass"><div class="toolbar"><select id="assignmentFilter"><option value="all">All</option><option value="pending">Pending</option><option value="completed">Completed</option></select><button class="primary" id="addAssignment">＋ Add assignment</button></div><div id="assignmentsList"></div></div></section>
+
+<section id="quiz" class="page"><div class="page-head"><div class="page-icon">◇</div><div><h1>AI Quiz</h1><p>Choose a category, beat the timer and build your score history.</p></div></div>
+<div class="quiz-top"><div class="category-list" id="categories"></div><div class="card glass quiz-card"><div class="quiz-meta"><span id="qProgress">Question 1/5</span><b id="timer">30s</b></div><h2 id="quizQuestion"></h2><div id="quizOptions"></div><button id="nextQuestion" class="primary">Next →</button><div id="quizResult" class="hidden"></div></div></div></section>
+
+<section id="performance" class="page"><div class="page-head"><div class="page-icon">⌁</div><div><h1>Performance</h1><p>Visual overview of your academic progress.</p></div></div><div class="performance-grid"><div class="card glass"><h2>Subject scores</h2><div id="scoreChart" class="bar-chart"></div></div><div class="card glass"><h2>Quiz score history</h2><div id="historyChart" class="line-ish"></div></div></div></section>
+
+<section id="notices" class="page"><div class="page-head"><div class="page-icon">♧</div><div><h1>Notification Center</h1><p>Read, unread and manage campus updates.</p></div></div><div class="card glass"><div class="toolbar"><button class="text-btn" id="markAllRead">Mark all as read</button></div><div id="noticeList"></div></div></section>
+
+<section id="profile" class="page"><div class="page-head"><div class="page-icon">◉</div><div><h1>Profile</h1><p>Your student information is stored locally in this demo.</p></div></div><div class="card glass profile-card"><div class="profile-avatar" id="profileAvatar">P</div><div class="form-grid"><label>Full name<input id="pName"></label><label>Email<input id="pEmail" disabled></label><label>Roll number<input id="pRoll"></label><label>Branch<input id="pBranch"></label><label>Section<input id="pSection"></label><label>Year<input id="pYear"></label><button class="primary" id="saveProfile">Save changes</button></div></div></section>
+</main></div>
+
+<div id="modal" class="modal hidden"><div class="modal-box glass"><button id="closeModal" class="close">×</button><h2 id="modalTitle">Add item</h2><div id="modalBody"></div></div></div>
+<script src="script.js"></script>
+</body></html>
